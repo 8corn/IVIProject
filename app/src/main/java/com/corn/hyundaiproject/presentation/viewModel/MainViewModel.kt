@@ -113,7 +113,7 @@ class MainViewModel @Inject constructor (
             safetyLevel == SafetyLevel.DANGER -> "즉시 제동 및 차선 유지 필요"
             navigationMessage != null -> navigationMessage
             fuel < 15f && !isNavigatingTrigger -> "연료 부족! 주유소 검색이 필요합니다."
-
+            else -> hvacInfo.warningMessage ?: "안전 운행 중"
         }
 
         // 통합 객체 생성
