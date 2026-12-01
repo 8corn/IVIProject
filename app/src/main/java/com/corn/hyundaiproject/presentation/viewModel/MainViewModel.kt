@@ -89,14 +89,6 @@ class MainViewModel @Inject constructor (
             else -> SafetyLevel.SAFE
         }
 
-        // 메세지 결정
-        val distanceMessage = when {
-            safetyLevel == SafetyLevel.DANGER -> "즉시 제동 및 차선 유지 필요"
-            safetyLevel == SafetyLevel.CAUTION -> "전방 차량 간격 주의"
-            fuel < 15f && !isNavigatingTrigger -> "연료 부족! 근처 주유소 검색이 필요합니다."
-            else -> hvacInfo.warningMessage ?: "안전 운행 중"
-        }
-
         // 내비게이션 안내 메세지
         val navigationMessage = if (isNavigatingTrigger || isGeneralNavigating) {
             when {
@@ -109,6 +101,7 @@ class MainViewModel @Inject constructor (
             null
         }
 
+        // 메세지 결정
         val finalMessage = when {
             safetyLevel == SafetyLevel.DANGER -> "즉시 제동 및 차선 유지 필요"
             navigationMessage != null -> navigationMessage
@@ -124,7 +117,7 @@ class MainViewModel @Inject constructor (
             forwardDistance = distance,
             isLaneDeparture = isDeparture,
             safetyLevel = safetyLevel,
-            warningMessage = distanceMessage,
+            warningMessage = finalMessage,
             speed = details["speed"] ?: "0",
             rpm = details["rpm"]?.toFloatOrNull() ?: 0f,
             engineTemp = details["engine_temp"] ?: "90.0",
