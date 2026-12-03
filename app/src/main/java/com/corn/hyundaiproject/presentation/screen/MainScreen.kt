@@ -131,7 +131,7 @@ fun MainScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
-                                color = if (uiState.remainDistance) Color(0xFFCC3300) else Color(0xFF222222),
+                                color = if (uiState.remainDistance < 300f) Color(0xFFCC3300) else Color(0xFF222222),
                                 shape = RoundedCornerShape(14.dp)
                             )
                             .padding(16.dp),
