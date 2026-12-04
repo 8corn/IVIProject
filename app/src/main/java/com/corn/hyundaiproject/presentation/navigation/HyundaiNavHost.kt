@@ -98,8 +98,8 @@ fun HyundaiNavHost(
                         mainViewModel.startNavigation(destination)
                         navController.navigate("main") {
                             popUpTo("launcher")
+                            launchSingleTop = true
                         }
-                        launchSingleTop = true
                     }
                 )
             }
