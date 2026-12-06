@@ -145,6 +145,10 @@ class MainViewModel @Inject constructor (
         showDialogTrigger = false
     }
 
+    fun stopNavigation() {
+        isNavigatingTrigger = false
+    }
+
     // 팝업 닫기 눌렀을 때
     fun dismissFuelDialog() {
         showDialogTrigger = false
