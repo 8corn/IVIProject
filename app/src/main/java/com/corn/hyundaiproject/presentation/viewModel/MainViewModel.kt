@@ -147,6 +147,7 @@ class MainViewModel @Inject constructor (
 
     fun stopNavigation() {
         isNavigatingTrigger = false
+        isGeneralNavigating = false
     }
 
     // 팝업 닫기 눌렀을 때
