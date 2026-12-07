@@ -149,6 +149,7 @@ class MainViewModel @Inject constructor (
         isNavigatingTrigger = false
         isGeneralNavigating = false
         selectedDestName = ""
+        remainDistanceMeter = 0f
     }
 
     // 팝업 닫기 눌렀을 때
