@@ -196,6 +196,7 @@ data class IntegratedCarState(
     val roadOffset: Float = 0f,
     val selectedDestination: String = "",
     val isNavigating: Boolean = false,
+    val showArrivalDialog: Boolean = false
 )
 
 enum class SafetyLevel { SAFE, CAUTION, DANGER }
