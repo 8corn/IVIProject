@@ -130,6 +130,7 @@ class MainViewModel @Inject constructor (
             roadOffset = roadOffset,
             selectedDestination = selectedDestName,
             isNavigating = isGeneralNavigating,
+            showArrivalDialog = isGeneralNavigating
         )
     }.stateIn(
         scope = viewModelScope,
