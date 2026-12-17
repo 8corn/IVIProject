@@ -105,6 +105,10 @@ fun MainScreen(
         )
     }
 
+    if (uiState.showArrivalDialog) {
+        AlertDialog()
+    }
+
     Row(
         modifier = Modifier
             .fillMaxSize()
